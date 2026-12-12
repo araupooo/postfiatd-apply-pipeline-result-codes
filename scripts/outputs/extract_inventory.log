@@ -1,0 +1,20 @@
+extract_inventory: pinned commit 0085a1ff885d6a446369cf73a4430f75af22be55
+input src/xrpld/app/tx/detail/ApplyContext.cpp sha256=c5042eea2eaeb4b0585759caf263dc9065cef8df2988f6df190cab7b6fde13cd
+input src/libxrpl/ledger/ApplyStateTable.cpp sha256=d7b89888f5ea3306e9dc9fc32a7c96360d64aed5e61edf39d4f0201eca4eb3ab
+input include/xrpl/ledger/ApplyView.h sha256=d00ceec4a0c9b8b9f481344427710bc09c3454925ae9e902a405f4f11b9da3c8
+input src/xrpld/app/tx/detail/InvariantCheck.h sha256=b03d7aff792a396a61b9ffbb76446b92a841d2d1fe17d7670e4763c0ac9fcf59
+input include/xrpl/protocol/Protocol.h sha256=b0210140d820ed3308160979ba2f4be290bc034a186bb39ff3b638bb65a3b2c8
+input src/libxrpl/protocol/TER.cpp sha256=96a232c583573efc10de6684dd0388f5fdb604275361a8376d7fbb0c4a37babd
+input include/xrpl/protocol/TER.h sha256=b527a4bf6bf20c0be7c0911d810a720da5025f8638989409f6e459219b904faf
+input src/xrpld/app/tx/detail/Transactor.cpp sha256=f68aed0f1eb6e592100bfcf3a7e5ef4e28c1e77ddc5cdcdc4dc3a7502fd625f4
+input src/xrpld/app/tx/detail/Transactor.h sha256=10374215f34550850d062e6bfbab102ffa1b5060834918094a6f4c7b5d53717e
+input src/libxrpl/protocol/TxMeta.cpp sha256=51813ff9fd0e61269f3f1f90fd3712dd1d72565451ca0028ad2fa50fd58901b6
+input include/xrpl/protocol/TxMeta.h sha256=130eae93bda9e9fbbe5b867c733d5d6e72e2849c89db3ee83b25dec074009c5b
+input src/xrpld/app/misc/detail/TxQ.cpp sha256=3f4c116488fc7d1e16b7f8c0ffbf92bfff33b778a7b3023fa2fc75783aecf297
+input src/xrpld/app/tx/detail/apply.cpp sha256=dd4f8a3109e818ce5c68e012ee2047ea1c3dba27742317547749c0eb3ef7f071
+input src/xrpld/app/tx/detail/applySteps.cpp sha256=0f1c540a5577263fe6e1e968d2b0b7150902e90daf43aaa66824953ba51d1413
+input src/xrpld/app/tx/applySteps.h sha256=26b192c6ba78f47c2061f559781f8cfe33c6d165a4761e43ca13d588a7447abd
+counts {'tel': 17, 'tem': 50, 'tef': 22, 'ter': 14, 'tes': 1, 'tec': 84} total=188 descriptions=187 no_description=['tecHOOK_REJECTED']
+apply_flags=6 invariants=24 anchors=29
+inventories.json sha256=7b2982ed8efe0b1cc96044d9dc106a232a92beab064bd05bb667d703eabc2c63
+extract_inventory: ALL CHECKS PASSED

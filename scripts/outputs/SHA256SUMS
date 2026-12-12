@@ -1,0 +1,4 @@
+5173d9ec4f0dd3cce1da94f788b244168507918f6a3be62ad8922c5aa9de323f  extract_inventory.log
+e1a6a07c84aa512348cd7ca6152b48b373a4c271f229e611cd059353d3a0c5c1  pipeline_harness.log
+7b2982ed8efe0b1cc96044d9dc106a232a92beab064bd05bb667d703eabc2c63  inventories.json
+64b83bdac2f68ab01ac0038f4acd4f02f92d8af21839ca3734290e33c0920cae  ../../apply-pipeline-inventory.md

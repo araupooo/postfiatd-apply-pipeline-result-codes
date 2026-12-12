@@ -1,0 +1,1788 @@
+{
+  "anchors": [
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "preflight0",
+      "line": 45
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "preflight1",
+      "line": 164
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "preflight2",
+      "line": 247
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.h",
+      "label": "invokePreflight",
+      "line": 412
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "checkFee",
+      "line": 380
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "payFee",
+      "line": 445
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "checkSeqProxy",
+      "line": 480
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "checkPriorTxAndLastLedger",
+      "line": 552
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "consumeSeqProxy",
+      "line": 582
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "Transactor::apply",
+      "line": 671
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "checkSign",
+      "line": 708
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "checkSingleSign",
+      "line": 833
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "checkMultiSign",
+      "line": 894
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "Transactor::reset",
+      "line": 1151
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/Transactor.cpp",
+      "label": "Transactor::operator()",
+      "line": 1213
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/applySteps.cpp",
+      "label": "invoke_preflight",
+      "line": 147
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/applySteps.cpp",
+      "label": "invoke_preclaim",
+      "line": 172
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/applySteps.cpp",
+      "label": "preclaim",
+      "line": 377
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/applySteps.cpp",
+      "label": "doApply",
+      "line": 450
+    },
+    {
+      "file": "src/xrpld/app/tx/applySteps.h",
+      "label": "isTecClaimHardFail",
+      "line": 48
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/apply.cpp",
+      "label": "applyTransaction",
+      "line": 248
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/apply.cpp",
+      "label": "checkValidity",
+      "line": 44
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/ApplyContext.cpp",
+      "label": "ApplyContext::checkInvariants",
+      "line": 151
+    },
+    {
+      "file": "src/xrpld/app/tx/detail/ApplyContext.cpp",
+      "label": "ApplyContext::apply",
+      "line": 60
+    },
+    {
+      "file": "src/libxrpl/protocol/TxMeta.cpp",
+      "label": "TxMeta::addRaw",
+      "line": 266
+    },
+    {
+      "file": "src/libxrpl/protocol/TER.cpp",
+      "label": "transResults",
+      "line": 35
+    },
+    {
+      "file": "include/xrpl/protocol/TER.h",
+      "label": "isTecClaim",
+      "line": 681
+    },
+    {
+      "file": "src/libxrpl/ledger/ApplyStateTable.cpp",
+      "label": "ApplyStateTable::size",
+      "line": 55
+    },
+    {
+      "file": "src/libxrpl/ledger/ApplyStateTable.cpp",
+      "label": "ApplyStateTable::apply (metadata)",
+      "line": 113
+    }
+  ],
+  "apply_flags": [
+    {
+      "name": "tapNONE",
+      "value": 0
+    },
+    {
+      "name": "tapFAIL_HARD",
+      "value": 16
+    },
+    {
+      "name": "tapRETRY",
+      "value": 32
+    },
+    {
+      "name": "tapUNLIMITED",
+      "value": 1024
+    },
+    {
+      "name": "tapBATCH",
+      "value": 2048
+    },
+    {
+      "name": "tapDRY_RUN",
+      "value": 4096
+    }
+  ],
+  "codes": [
+    {
+      "class": "local",
+      "description": "Local failure.",
+      "enum": "TELcodes",
+      "name": "telLOCAL_ERROR",
+      "prefix": "tel",
+      "value": -399
+    },
+    {
+      "class": "local",
+      "description": "Domain too long.",
+      "enum": "TELcodes",
+      "name": "telBAD_DOMAIN",
+      "prefix": "tel",
+      "value": -398
+    },
+    {
+      "class": "local",
+      "description": "Malformed: Too many paths.",
+      "enum": "TELcodes",
+      "name": "telBAD_PATH_COUNT",
+      "prefix": "tel",
+      "value": -397
+    },
+    {
+      "class": "local",
+      "description": "Public key is not valid.",
+      "enum": "TELcodes",
+      "name": "telBAD_PUBLIC_KEY",
+      "prefix": "tel",
+      "value": -396
+    },
+    {
+      "class": "local",
+      "description": "Failed to correctly process transaction.",
+      "enum": "TELcodes",
+      "name": "telFAILED_PROCESSING",
+      "prefix": "tel",
+      "value": -395
+    },
+    {
+      "class": "local",
+      "description": "Fee insufficient.",
+      "enum": "TELcodes",
+      "name": "telINSUF_FEE_P",
+      "prefix": "tel",
+      "value": -394
+    },
+    {
+      "class": "local",
+      "description": "Partial payment to create account not allowed.",
+      "enum": "TELcodes",
+      "name": "telNO_DST_PARTIAL",
+      "prefix": "tel",
+      "value": -393
+    },
+    {
+      "class": "local",
+      "description": "Can not queue at this time.",
+      "enum": "TELcodes",
+      "name": "telCAN_NOT_QUEUE",
+      "prefix": "tel",
+      "value": -392
+    },
+    {
+      "class": "local",
+      "description": "Can not queue at this time: insufficient balance to pay all queued fees.",
+      "enum": "TELcodes",
+      "name": "telCAN_NOT_QUEUE_BALANCE",
+      "prefix": "tel",
+      "value": -391
+    },
+    {
+      "class": "local",
+      "description": "Can not queue at this time: would block later queued transaction(s).",
+      "enum": "TELcodes",
+      "name": "telCAN_NOT_QUEUE_BLOCKS",
+      "prefix": "tel",
+      "value": -390
+    },
+    {
+      "class": "local",
+      "description": "Can not queue at this time: blocking transaction in queue.",
+      "enum": "TELcodes",
+      "name": "telCAN_NOT_QUEUE_BLOCKED",
+      "prefix": "tel",
+      "value": -389
+    },
+    {
+      "class": "local",
+      "description": "Can not queue at this time: fee insufficient to replace queued transaction.",
+      "enum": "TELcodes",
+      "name": "telCAN_NOT_QUEUE_FEE",
+      "prefix": "tel",
+      "value": -388
+    },
+    {
+      "class": "local",
+      "description": "Can not queue at this time: queue is full.",
+      "enum": "TELcodes",
+      "name": "telCAN_NOT_QUEUE_FULL",
+      "prefix": "tel",
+      "value": -387
+    },
+    {
+      "class": "local",
+      "description": "Transaction specifies a Network ID that differs from that of the local node.",
+      "enum": "TELcodes",
+      "name": "telWRONG_NETWORK",
+      "prefix": "tel",
+      "value": -386
+    },
+    {
+      "class": "local",
+      "description": "Transactions submitted to this node/network must include a correct NetworkID field.",
+      "enum": "TELcodes",
+      "name": "telREQUIRES_NETWORK_ID",
+      "prefix": "tel",
+      "value": -385
+    },
+    {
+      "class": "local",
+      "description": "Transactions submitted to this node/network must NOT include a NetworkID field.",
+      "enum": "TELcodes",
+      "name": "telNETWORK_ID_MAKES_TX_NON_CANONICAL",
+      "prefix": "tel",
+      "value": -384
+    },
+    {
+      "class": "local",
+      "description": "Unit test RPC failure.",
+      "enum": "TELcodes",
+      "name": "telENV_RPC_FAILED",
+      "prefix": "tel",
+      "value": -383
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed transaction.",
+      "enum": "TEMcodes",
+      "name": "temMALFORMED",
+      "prefix": "tem",
+      "value": -299
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bad amount.",
+      "enum": "TEMcodes",
+      "name": "temBAD_AMOUNT",
+      "prefix": "tem",
+      "value": -298
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bad currency.",
+      "enum": "TEMcodes",
+      "name": "temBAD_CURRENCY",
+      "prefix": "tem",
+      "value": -297
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bad expiration.",
+      "enum": "TEMcodes",
+      "name": "temBAD_EXPIRATION",
+      "prefix": "tem",
+      "value": -296
+    },
+    {
+      "class": "malformed",
+      "description": "Invalid fee, negative or not XRP.",
+      "enum": "TEMcodes",
+      "name": "temBAD_FEE",
+      "prefix": "tem",
+      "value": -295
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bad issuer.",
+      "enum": "TEMcodes",
+      "name": "temBAD_ISSUER",
+      "prefix": "tem",
+      "value": -294
+    },
+    {
+      "class": "malformed",
+      "description": "Limits must be non-negative.",
+      "enum": "TEMcodes",
+      "name": "temBAD_LIMIT",
+      "prefix": "tem",
+      "value": -293
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bad offer.",
+      "enum": "TEMcodes",
+      "name": "temBAD_OFFER",
+      "prefix": "tem",
+      "value": -292
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bad path.",
+      "enum": "TEMcodes",
+      "name": "temBAD_PATH",
+      "prefix": "tem",
+      "value": -291
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Loop in path.",
+      "enum": "TEMcodes",
+      "name": "temBAD_PATH_LOOP",
+      "prefix": "tem",
+      "value": -290
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Regular key cannot be same as master key.",
+      "enum": "TEMcodes",
+      "name": "temBAD_REGKEY",
+      "prefix": "tem",
+      "value": -289
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Limit quality is not allowed for XRP to XRP.",
+      "enum": "TEMcodes",
+      "name": "temBAD_SEND_XRP_LIMIT",
+      "prefix": "tem",
+      "value": -288
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Send max is not allowed for XRP to XRP.",
+      "enum": "TEMcodes",
+      "name": "temBAD_SEND_XRP_MAX",
+      "prefix": "tem",
+      "value": -287
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: No Ripple direct is not allowed for XRP to XRP.",
+      "enum": "TEMcodes",
+      "name": "temBAD_SEND_XRP_NO_DIRECT",
+      "prefix": "tem",
+      "value": -286
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Partial payment is not allowed for XRP to XRP.",
+      "enum": "TEMcodes",
+      "name": "temBAD_SEND_XRP_PARTIAL",
+      "prefix": "tem",
+      "value": -285
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Paths are not allowed for XRP to XRP.",
+      "enum": "TEMcodes",
+      "name": "temBAD_SEND_XRP_PATHS",
+      "prefix": "tem",
+      "value": -284
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Sequence is not in the past.",
+      "enum": "TEMcodes",
+      "name": "temBAD_SEQUENCE",
+      "prefix": "tem",
+      "value": -283
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bad signature.",
+      "enum": "TEMcodes",
+      "name": "temBAD_SIGNATURE",
+      "prefix": "tem",
+      "value": -282
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bad source account.",
+      "enum": "TEMcodes",
+      "name": "temBAD_SRC_ACCOUNT",
+      "prefix": "tem",
+      "value": -281
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Transfer rate must be >= 1.0 and <= 2.0",
+      "enum": "TEMcodes",
+      "name": "temBAD_TRANSFER_RATE",
+      "prefix": "tem",
+      "value": -280
+    },
+    {
+      "class": "malformed",
+      "description": "Destination may not be source.",
+      "enum": "TEMcodes",
+      "name": "temDST_IS_SRC",
+      "prefix": "tem",
+      "value": -279
+    },
+    {
+      "class": "malformed",
+      "description": "Destination not specified.",
+      "enum": "TEMcodes",
+      "name": "temDST_NEEDED",
+      "prefix": "tem",
+      "value": -278
+    },
+    {
+      "class": "malformed",
+      "description": "The transaction is ill-formed.",
+      "enum": "TEMcodes",
+      "name": "temINVALID",
+      "prefix": "tem",
+      "value": -277
+    },
+    {
+      "class": "malformed",
+      "description": "The transaction has an invalid flag.",
+      "enum": "TEMcodes",
+      "name": "temINVALID_FLAG",
+      "prefix": "tem",
+      "value": -276
+    },
+    {
+      "class": "malformed",
+      "description": "The transaction is redundant.",
+      "enum": "TEMcodes",
+      "name": "temREDUNDANT",
+      "prefix": "tem",
+      "value": -275
+    },
+    {
+      "class": "malformed",
+      "description": "PathSet with no paths.",
+      "enum": "TEMcodes",
+      "name": "temRIPPLE_EMPTY",
+      "prefix": "tem",
+      "value": -274
+    },
+    {
+      "class": "malformed",
+      "description": "The transaction requires logic that is currently disabled.",
+      "enum": "TEMcodes",
+      "name": "temDISABLED",
+      "prefix": "tem",
+      "value": -273
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: No signer may duplicate account or other signers.",
+      "enum": "TEMcodes",
+      "name": "temBAD_SIGNER",
+      "prefix": "tem",
+      "value": -272
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Quorum is unreachable.",
+      "enum": "TEMcodes",
+      "name": "temBAD_QUORUM",
+      "prefix": "tem",
+      "value": -271
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Weight must be a positive value.",
+      "enum": "TEMcodes",
+      "name": "temBAD_WEIGHT",
+      "prefix": "tem",
+      "value": -270
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Tick size out of range.",
+      "enum": "TEMcodes",
+      "name": "temBAD_TICK_SIZE",
+      "prefix": "tem",
+      "value": -269
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: A field contains an invalid account ID.",
+      "enum": "TEMcodes",
+      "name": "temINVALID_ACCOUNT_ID",
+      "prefix": "tem",
+      "value": -268
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: An account may not preauthorize itself.",
+      "enum": "TEMcodes",
+      "name": "temCANNOT_PREAUTH_SELF",
+      "prefix": "tem",
+      "value": -267
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Count field outside valid range.",
+      "enum": "TEMcodes",
+      "name": "temINVALID_COUNT",
+      "prefix": "tem",
+      "value": -266
+    },
+    {
+      "class": "malformed",
+      "description": "In process of determining result. Never returned.",
+      "enum": "TEMcodes",
+      "name": "temUNCERTAIN",
+      "prefix": "tem",
+      "value": -265
+    },
+    {
+      "class": "malformed",
+      "description": "The transaction requires logic that is not implemented yet.",
+      "enum": "TEMcodes",
+      "name": "temUNKNOWN",
+      "prefix": "tem",
+      "value": -264
+    },
+    {
+      "class": "malformed",
+      "description": "Transaction contains a TicketSequence and a non-zero Sequence.",
+      "enum": "TEMcodes",
+      "name": "temSEQ_AND_TICKET",
+      "prefix": "tem",
+      "value": -263
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: The NFToken transfer fee must be between 1 and 5000, inclusive.",
+      "enum": "TEMcodes",
+      "name": "temBAD_NFTOKEN_TRANSFER_FEE",
+      "prefix": "tem",
+      "value": -262
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Invalid LPTokens.",
+      "enum": "TEMcodes",
+      "name": "temBAD_AMM_TOKENS",
+      "prefix": "tem",
+      "value": -261
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bridge must have unique door accounts.",
+      "enum": "TEMcodes",
+      "name": "temXCHAIN_EQUAL_DOOR_ACCOUNTS",
+      "prefix": "tem",
+      "value": -260
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bad cross-chain claim proof.",
+      "enum": "TEMcodes",
+      "name": "temXCHAIN_BAD_PROOF",
+      "prefix": "tem",
+      "value": -259
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bad bridge issues.",
+      "enum": "TEMcodes",
+      "name": "temXCHAIN_BRIDGE_BAD_ISSUES",
+      "prefix": "tem",
+      "value": -258
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bridge owner must be one of the door accounts.",
+      "enum": "TEMcodes",
+      "name": "temXCHAIN_BRIDGE_NONDOOR_OWNER",
+      "prefix": "tem",
+      "value": -257
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bad min account create amount.",
+      "enum": "TEMcodes",
+      "name": "temXCHAIN_BRIDGE_BAD_MIN_ACCOUNT_CREATE_AMOUNT",
+      "prefix": "tem",
+      "value": -256
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Bad reward amount.",
+      "enum": "TEMcodes",
+      "name": "temXCHAIN_BRIDGE_BAD_REWARD_AMOUNT",
+      "prefix": "tem",
+      "value": -255
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: No DID data provided.",
+      "enum": "TEMcodes",
+      "name": "temEMPTY_DID",
+      "prefix": "tem",
+      "value": -254
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Array is empty.",
+      "enum": "TEMcodes",
+      "name": "temARRAY_EMPTY",
+      "prefix": "tem",
+      "value": -253
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Array is too large.",
+      "enum": "TEMcodes",
+      "name": "temARRAY_TOO_LARGE",
+      "prefix": "tem",
+      "value": -252
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Transfer fee is outside valid range.",
+      "enum": "TEMcodes",
+      "name": "temBAD_TRANSFER_FEE",
+      "prefix": "tem",
+      "value": -251
+    },
+    {
+      "class": "malformed",
+      "description": "Malformed: Invalid inner batch transaction.",
+      "enum": "TEMcodes",
+      "name": "temINVALID_INNER_BATCH",
+      "prefix": "tem",
+      "value": -250
+    },
+    {
+      "class": "failure",
+      "description": "Failed to apply.",
+      "enum": "TEFcodes",
+      "name": "tefFAILURE",
+      "prefix": "tef",
+      "value": -199
+    },
+    {
+      "class": "failure",
+      "description": "The exact transaction was already in this ledger.",
+      "enum": "TEFcodes",
+      "name": "tefALREADY",
+      "prefix": "tef",
+      "value": -198
+    },
+    {
+      "class": "failure",
+      "description": "Not authorized to add account.",
+      "enum": "TEFcodes",
+      "name": "tefBAD_ADD_AUTH",
+      "prefix": "tef",
+      "value": -197
+    },
+    {
+      "class": "failure",
+      "description": "Transaction's public key is not authorized.",
+      "enum": "TEFcodes",
+      "name": "tefBAD_AUTH",
+      "prefix": "tef",
+      "value": -196
+    },
+    {
+      "class": "failure",
+      "description": "Ledger in unexpected state.",
+      "enum": "TEFcodes",
+      "name": "tefBAD_LEDGER",
+      "prefix": "tef",
+      "value": -195
+    },
+    {
+      "class": "failure",
+      "description": "Can't add an already created account.",
+      "enum": "TEFcodes",
+      "name": "tefCREATED",
+      "prefix": "tef",
+      "value": -194
+    },
+    {
+      "class": "failure",
+      "description": "Unexpected program state.",
+      "enum": "TEFcodes",
+      "name": "tefEXCEPTION",
+      "prefix": "tef",
+      "value": -193
+    },
+    {
+      "class": "failure",
+      "description": "Internal error.",
+      "enum": "TEFcodes",
+      "name": "tefINTERNAL",
+      "prefix": "tef",
+      "value": -192
+    },
+    {
+      "class": "failure",
+      "description": "Auth is not required.",
+      "enum": "TEFcodes",
+      "name": "tefNO_AUTH_REQUIRED",
+      "prefix": "tef",
+      "value": -191
+    },
+    {
+      "class": "failure",
+      "description": "This sequence number has already passed.",
+      "enum": "TEFcodes",
+      "name": "tefPAST_SEQ",
+      "prefix": "tef",
+      "value": -190
+    },
+    {
+      "class": "failure",
+      "description": "This previous transaction does not match.",
+      "enum": "TEFcodes",
+      "name": "tefWRONG_PRIOR",
+      "prefix": "tef",
+      "value": -189
+    },
+    {
+      "class": "failure",
+      "description": "Master key is disabled.",
+      "enum": "TEFcodes",
+      "name": "tefMASTER_DISABLED",
+      "prefix": "tef",
+      "value": -188
+    },
+    {
+      "class": "failure",
+      "description": "Ledger sequence too high.",
+      "enum": "TEFcodes",
+      "name": "tefMAX_LEDGER",
+      "prefix": "tef",
+      "value": -187
+    },
+    {
+      "class": "failure",
+      "description": "A signature is provided for a non-signer.",
+      "enum": "TEFcodes",
+      "name": "tefBAD_SIGNATURE",
+      "prefix": "tef",
+      "value": -186
+    },
+    {
+      "class": "failure",
+      "description": "Signatures provided do not meet the quorum.",
+      "enum": "TEFcodes",
+      "name": "tefBAD_QUORUM",
+      "prefix": "tef",
+      "value": -185
+    },
+    {
+      "class": "failure",
+      "description": "Account has no appropriate list of multi-signers.",
+      "enum": "TEFcodes",
+      "name": "tefNOT_MULTI_SIGNING",
+      "prefix": "tef",
+      "value": -184
+    },
+    {
+      "class": "failure",
+      "description": "Auth for unclaimed account needs correct master key.",
+      "enum": "TEFcodes",
+      "name": "tefBAD_AUTH_MASTER",
+      "prefix": "tef",
+      "value": -183
+    },
+    {
+      "class": "failure",
+      "description": "Fee claim violated invariants for the transaction.",
+      "enum": "TEFcodes",
+      "name": "tefINVARIANT_FAILED",
+      "prefix": "tef",
+      "value": -182
+    },
+    {
+      "class": "failure",
+      "description": "Transaction affects too many items.",
+      "enum": "TEFcodes",
+      "name": "tefTOO_BIG",
+      "prefix": "tef",
+      "value": -181
+    },
+    {
+      "class": "failure",
+      "description": "Ticket is not in ledger.",
+      "enum": "TEFcodes",
+      "name": "tefNO_TICKET",
+      "prefix": "tef",
+      "value": -180
+    },
+    {
+      "class": "failure",
+      "description": "The specified NFToken is not transferable.",
+      "enum": "TEFcodes",
+      "name": "tefNFTOKEN_IS_NOT_TRANSFERABLE",
+      "prefix": "tef",
+      "value": -179
+    },
+    {
+      "class": "failure",
+      "description": "The LedgerFixType field has an invalid value.",
+      "enum": "TEFcodes",
+      "name": "tefINVALID_LEDGER_FIX_TYPE",
+      "prefix": "tef",
+      "value": -178
+    },
+    {
+      "class": "retry",
+      "description": "Retry transaction.",
+      "enum": "TERcodes",
+      "name": "terRETRY",
+      "prefix": "ter",
+      "value": -99
+    },
+    {
+      "class": "retry",
+      "description": "DEPRECATED.",
+      "enum": "TERcodes",
+      "name": "terFUNDS_SPENT",
+      "prefix": "ter",
+      "value": -98
+    },
+    {
+      "class": "retry",
+      "description": "Account balance can't pay fee.",
+      "enum": "TERcodes",
+      "name": "terINSUF_FEE_B",
+      "prefix": "ter",
+      "value": -97
+    },
+    {
+      "class": "retry",
+      "description": "The source account does not exist.",
+      "enum": "TERcodes",
+      "name": "terNO_ACCOUNT",
+      "prefix": "ter",
+      "value": -96
+    },
+    {
+      "class": "retry",
+      "description": "Not authorized to hold IOUs.",
+      "enum": "TERcodes",
+      "name": "terNO_AUTH",
+      "prefix": "ter",
+      "value": -95
+    },
+    {
+      "class": "retry",
+      "description": "No such line.",
+      "enum": "TERcodes",
+      "name": "terNO_LINE",
+      "prefix": "ter",
+      "value": -94
+    },
+    {
+      "class": "retry",
+      "description": "Non-zero owner count.",
+      "enum": "TERcodes",
+      "name": "terOWNERS",
+      "prefix": "ter",
+      "value": -93
+    },
+    {
+      "class": "retry",
+      "description": "Missing/inapplicable prior transaction.",
+      "enum": "TERcodes",
+      "name": "terPRE_SEQ",
+      "prefix": "ter",
+      "value": -92
+    },
+    {
+      "class": "retry",
+      "description": "DEPRECATED.",
+      "enum": "TERcodes",
+      "name": "terLAST",
+      "prefix": "ter",
+      "value": -91
+    },
+    {
+      "class": "retry",
+      "description": "Path does not permit rippling.",
+      "enum": "TERcodes",
+      "name": "terNO_RIPPLE",
+      "prefix": "ter",
+      "value": -90
+    },
+    {
+      "class": "retry",
+      "description": "Held until escalated fee drops.",
+      "enum": "TERcodes",
+      "name": "terQUEUED",
+      "prefix": "ter",
+      "value": -89
+    },
+    {
+      "class": "retry",
+      "description": "Ticket is not yet in ledger.",
+      "enum": "TERcodes",
+      "name": "terPRE_TICKET",
+      "prefix": "ter",
+      "value": -88
+    },
+    {
+      "class": "retry",
+      "description": "AMM doesn't exist for the asset pair.",
+      "enum": "TERcodes",
+      "name": "terNO_AMM",
+      "prefix": "ter",
+      "value": -87
+    },
+    {
+      "class": "retry",
+      "description": "Failed to allocate an unique account address.",
+      "enum": "TERcodes",
+      "name": "terADDRESS_COLLISION",
+      "prefix": "ter",
+      "value": -86
+    },
+    {
+      "class": "success",
+      "description": "The transaction was applied. Only final in a validated ledger.",
+      "enum": "TEScodes",
+      "name": "tesSUCCESS",
+      "prefix": "tes",
+      "value": 0
+    },
+    {
+      "class": "claim-fee",
+      "description": "Fee claimed. Sequence used. No action.",
+      "enum": "TECcodes",
+      "name": "tecCLAIM",
+      "prefix": "tec",
+      "value": 100
+    },
+    {
+      "class": "claim-fee",
+      "description": "Path could not send full amount.",
+      "enum": "TECcodes",
+      "name": "tecPATH_PARTIAL",
+      "prefix": "tec",
+      "value": 101
+    },
+    {
+      "class": "claim-fee",
+      "description": "DEPRECATED.",
+      "enum": "TECcodes",
+      "name": "tecUNFUNDED_ADD",
+      "prefix": "tec",
+      "value": 102
+    },
+    {
+      "class": "claim-fee",
+      "description": "Insufficient balance to fund created offer.",
+      "enum": "TECcodes",
+      "name": "tecUNFUNDED_OFFER",
+      "prefix": "tec",
+      "value": 103
+    },
+    {
+      "class": "claim-fee",
+      "description": "Insufficient XRP balance to send.",
+      "enum": "TECcodes",
+      "name": "tecUNFUNDED_PAYMENT",
+      "prefix": "tec",
+      "value": 104
+    },
+    {
+      "class": "claim-fee",
+      "description": "Failed to correctly process transaction.",
+      "enum": "TECcodes",
+      "name": "tecFAILED_PROCESSING",
+      "prefix": "tec",
+      "value": 105
+    },
+    {
+      "class": "claim-fee",
+      "description": "Can not add entry to full directory.",
+      "enum": "TECcodes",
+      "name": "tecDIR_FULL",
+      "prefix": "tec",
+      "value": 121
+    },
+    {
+      "class": "claim-fee",
+      "description": "Insufficient reserve to add trust line.",
+      "enum": "TECcodes",
+      "name": "tecINSUF_RESERVE_LINE",
+      "prefix": "tec",
+      "value": 122
+    },
+    {
+      "class": "claim-fee",
+      "description": "Insufficient reserve to create offer.",
+      "enum": "TECcodes",
+      "name": "tecINSUF_RESERVE_OFFER",
+      "prefix": "tec",
+      "value": 123
+    },
+    {
+      "class": "claim-fee",
+      "description": "Destination does not exist. Send XRP to create it.",
+      "enum": "TECcodes",
+      "name": "tecNO_DST",
+      "prefix": "tec",
+      "value": 124
+    },
+    {
+      "class": "claim-fee",
+      "description": "Destination does not exist. Too little XRP sent to create it.",
+      "enum": "TECcodes",
+      "name": "tecNO_DST_INSUF_XRP",
+      "prefix": "tec",
+      "value": 125
+    },
+    {
+      "class": "claim-fee",
+      "description": "No such line. Too little reserve to create it.",
+      "enum": "TECcodes",
+      "name": "tecNO_LINE_INSUF_RESERVE",
+      "prefix": "tec",
+      "value": 126
+    },
+    {
+      "class": "claim-fee",
+      "description": "Can't set non-existent line to default.",
+      "enum": "TECcodes",
+      "name": "tecNO_LINE_REDUNDANT",
+      "prefix": "tec",
+      "value": 127
+    },
+    {
+      "class": "claim-fee",
+      "description": "Path could not send partial amount.",
+      "enum": "TECcodes",
+      "name": "tecPATH_DRY",
+      "prefix": "tec",
+      "value": 128
+    },
+    {
+      "class": "claim-fee",
+      "description": "Not enough XRP to satisfy the reserve requirement.",
+      "enum": "TECcodes",
+      "name": "tecUNFUNDED",
+      "prefix": "tec",
+      "value": 129
+    },
+    {
+      "class": "claim-fee",
+      "description": "The operation would remove the ability to sign transactions with the account.",
+      "enum": "TECcodes",
+      "name": "tecNO_ALTERNATIVE_KEY",
+      "prefix": "tec",
+      "value": 130
+    },
+    {
+      "class": "claim-fee",
+      "description": "Regular key is not set.",
+      "enum": "TECcodes",
+      "name": "tecNO_REGULAR_KEY",
+      "prefix": "tec",
+      "value": 131
+    },
+    {
+      "class": "claim-fee",
+      "description": "Non-zero owner count.",
+      "enum": "TECcodes",
+      "name": "tecOWNERS",
+      "prefix": "tec",
+      "value": 132
+    },
+    {
+      "class": "claim-fee",
+      "description": "Issuer account does not exist.",
+      "enum": "TECcodes",
+      "name": "tecNO_ISSUER",
+      "prefix": "tec",
+      "value": 133
+    },
+    {
+      "class": "claim-fee",
+      "description": "Not authorized to hold asset.",
+      "enum": "TECcodes",
+      "name": "tecNO_AUTH",
+      "prefix": "tec",
+      "value": 134
+    },
+    {
+      "class": "claim-fee",
+      "description": "No such line.",
+      "enum": "TECcodes",
+      "name": "tecNO_LINE",
+      "prefix": "tec",
+      "value": 135
+    },
+    {
+      "class": "claim-fee",
+      "description": "Insufficient balance to pay fee.",
+      "enum": "TECcodes",
+      "name": "tecINSUFF_FEE",
+      "prefix": "tec",
+      "value": 136
+    },
+    {
+      "class": "claim-fee",
+      "description": "Asset is frozen.",
+      "enum": "TECcodes",
+      "name": "tecFROZEN",
+      "prefix": "tec",
+      "value": 137
+    },
+    {
+      "class": "claim-fee",
+      "description": "Target account does not exist.",
+      "enum": "TECcodes",
+      "name": "tecNO_TARGET",
+      "prefix": "tec",
+      "value": 138
+    },
+    {
+      "class": "claim-fee",
+      "description": "No permission to perform requested operation.",
+      "enum": "TECcodes",
+      "name": "tecNO_PERMISSION",
+      "prefix": "tec",
+      "value": 139
+    },
+    {
+      "class": "claim-fee",
+      "description": "No matching entry found.",
+      "enum": "TECcodes",
+      "name": "tecNO_ENTRY",
+      "prefix": "tec",
+      "value": 140
+    },
+    {
+      "class": "claim-fee",
+      "description": "Insufficient reserve to complete requested operation.",
+      "enum": "TECcodes",
+      "name": "tecINSUFFICIENT_RESERVE",
+      "prefix": "tec",
+      "value": 141
+    },
+    {
+      "class": "claim-fee",
+      "description": "The operation requires the use of the Master Key.",
+      "enum": "TECcodes",
+      "name": "tecNEED_MASTER_KEY",
+      "prefix": "tec",
+      "value": 142
+    },
+    {
+      "class": "claim-fee",
+      "description": "A destination tag is required.",
+      "enum": "TECcodes",
+      "name": "tecDST_TAG_NEEDED",
+      "prefix": "tec",
+      "value": 143
+    },
+    {
+      "class": "claim-fee",
+      "description": "An internal error has occurred during processing.",
+      "enum": "TECcodes",
+      "name": "tecINTERNAL",
+      "prefix": "tec",
+      "value": 144
+    },
+    {
+      "class": "claim-fee",
+      "description": "Object exceeded serialization limits.",
+      "enum": "TECcodes",
+      "name": "tecOVERSIZE",
+      "prefix": "tec",
+      "value": 145
+    },
+    {
+      "class": "claim-fee",
+      "description": "Malformed, invalid, or mismatched conditional or fulfillment.",
+      "enum": "TECcodes",
+      "name": "tecCRYPTOCONDITION_ERROR",
+      "prefix": "tec",
+      "value": 146
+    },
+    {
+      "class": "claim-fee",
+      "description": "One or more invariants for the transaction were not satisfied.",
+      "enum": "TECcodes",
+      "name": "tecINVARIANT_FAILED",
+      "prefix": "tec",
+      "value": 147
+    },
+    {
+      "class": "claim-fee",
+      "description": "Expiration time is passed.",
+      "enum": "TECcodes",
+      "name": "tecEXPIRED",
+      "prefix": "tec",
+      "value": 148
+    },
+    {
+      "class": "claim-fee",
+      "description": "Ledger object already exists.",
+      "enum": "TECcodes",
+      "name": "tecDUPLICATE",
+      "prefix": "tec",
+      "value": 149
+    },
+    {
+      "class": "claim-fee",
+      "description": "No funds transferred and no offer created.",
+      "enum": "TECcodes",
+      "name": "tecKILLED",
+      "prefix": "tec",
+      "value": 150
+    },
+    {
+      "class": "claim-fee",
+      "description": "The account cannot be deleted since it has obligations.",
+      "enum": "TECcodes",
+      "name": "tecHAS_OBLIGATIONS",
+      "prefix": "tec",
+      "value": 151
+    },
+    {
+      "class": "claim-fee",
+      "description": "It is too early to attempt the requested operation. Please wait.",
+      "enum": "TECcodes",
+      "name": "tecTOO_SOON",
+      "prefix": "tec",
+      "value": 152
+    },
+    {
+      "class": "claim-fee",
+      "description": null,
+      "enum": "TECcodes",
+      "name": "tecHOOK_REJECTED",
+      "prefix": "tec",
+      "value": 153
+    },
+    {
+      "class": "claim-fee",
+      "description": "The maximum sequence number was reached.",
+      "enum": "TECcodes",
+      "name": "tecMAX_SEQUENCE_REACHED",
+      "prefix": "tec",
+      "value": 154
+    },
+    {
+      "class": "claim-fee",
+      "description": "A suitable NFToken page could not be located.",
+      "enum": "TECcodes",
+      "name": "tecNO_SUITABLE_NFTOKEN_PAGE",
+      "prefix": "tec",
+      "value": 155
+    },
+    {
+      "class": "claim-fee",
+      "description": "The 'Buy' and 'Sell' NFToken offers are mismatched.",
+      "enum": "TECcodes",
+      "name": "tecNFTOKEN_BUY_SELL_MISMATCH",
+      "prefix": "tec",
+      "value": 156
+    },
+    {
+      "class": "claim-fee",
+      "description": "The type of NFToken offer is incorrect.",
+      "enum": "TECcodes",
+      "name": "tecNFTOKEN_OFFER_TYPE_MISMATCH",
+      "prefix": "tec",
+      "value": 157
+    },
+    {
+      "class": "claim-fee",
+      "description": "An NFToken offer cannot be claimed by its owner.",
+      "enum": "TECcodes",
+      "name": "tecCANT_ACCEPT_OWN_NFTOKEN_OFFER",
+      "prefix": "tec",
+      "value": 158
+    },
+    {
+      "class": "claim-fee",
+      "description": "Not enough funds available to complete requested transaction.",
+      "enum": "TECcodes",
+      "name": "tecINSUFFICIENT_FUNDS",
+      "prefix": "tec",
+      "value": 159
+    },
+    {
+      "class": "claim-fee",
+      "description": "A requested object could not be located.",
+      "enum": "TECcodes",
+      "name": "tecOBJECT_NOT_FOUND",
+      "prefix": "tec",
+      "value": 160
+    },
+    {
+      "class": "claim-fee",
+      "description": "The payment is not sufficient.",
+      "enum": "TECcodes",
+      "name": "tecINSUFFICIENT_PAYMENT",
+      "prefix": "tec",
+      "value": 161
+    },
+    {
+      "class": "claim-fee",
+      "description": "Insufficient balance to fund AMM.",
+      "enum": "TECcodes",
+      "name": "tecUNFUNDED_AMM",
+      "prefix": "tec",
+      "value": 162
+    },
+    {
+      "class": "claim-fee",
+      "description": "AMM has invalid balance.",
+      "enum": "TECcodes",
+      "name": "tecAMM_BALANCE",
+      "prefix": "tec",
+      "value": 163
+    },
+    {
+      "class": "claim-fee",
+      "description": "AMM transaction failed.",
+      "enum": "TECcodes",
+      "name": "tecAMM_FAILED",
+      "prefix": "tec",
+      "value": 164
+    },
+    {
+      "class": "claim-fee",
+      "description": "AMM invalid LP tokens.",
+      "enum": "TECcodes",
+      "name": "tecAMM_INVALID_TOKENS",
+      "prefix": "tec",
+      "value": 165
+    },
+    {
+      "class": "claim-fee",
+      "description": "AMM is in empty state.",
+      "enum": "TECcodes",
+      "name": "tecAMM_EMPTY",
+      "prefix": "tec",
+      "value": 166
+    },
+    {
+      "class": "claim-fee",
+      "description": "AMM is not in empty state.",
+      "enum": "TECcodes",
+      "name": "tecAMM_NOT_EMPTY",
+      "prefix": "tec",
+      "value": 167
+    },
+    {
+      "class": "claim-fee",
+      "description": "This operation is not allowed on an AMM Account.",
+      "enum": "TECcodes",
+      "name": "tecAMM_ACCOUNT",
+      "prefix": "tec",
+      "value": 168
+    },
+    {
+      "class": "claim-fee",
+      "description": "Some work was completed, but more submissions required to finish.",
+      "enum": "TECcodes",
+      "name": "tecINCOMPLETE",
+      "prefix": "tec",
+      "value": 169
+    },
+    {
+      "class": "claim-fee",
+      "description": "Bad xchain transfer issue.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_BAD_TRANSFER_ISSUE",
+      "prefix": "tec",
+      "value": 170
+    },
+    {
+      "class": "claim-fee",
+      "description": "No such xchain claim id.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_NO_CLAIM_ID",
+      "prefix": "tec",
+      "value": 171
+    },
+    {
+      "class": "claim-fee",
+      "description": "Bad xchain claim id.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_BAD_CLAIM_ID",
+      "prefix": "tec",
+      "value": 172
+    },
+    {
+      "class": "claim-fee",
+      "description": "Quorum was not reached on the xchain claim.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_CLAIM_NO_QUORUM",
+      "prefix": "tec",
+      "value": 173
+    },
+    {
+      "class": "claim-fee",
+      "description": "Unknown key for the xchain proof.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_PROOF_UNKNOWN_KEY",
+      "prefix": "tec",
+      "value": 174
+    },
+    {
+      "class": "claim-fee",
+      "description": "Only XRP may be used for xchain create account.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_CREATE_ACCOUNT_NONXRP_ISSUE",
+      "prefix": "tec",
+      "value": 175
+    },
+    {
+      "class": "claim-fee",
+      "description": "XChain Transaction was submitted to the wrong chain.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_WRONG_CHAIN",
+      "prefix": "tec",
+      "value": 176
+    },
+    {
+      "class": "claim-fee",
+      "description": "The reward amount must match the reward specified in the xchain bridge.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_REWARD_MISMATCH",
+      "prefix": "tec",
+      "value": 177
+    },
+    {
+      "class": "claim-fee",
+      "description": "The account did not have a signers list.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_NO_SIGNERS_LIST",
+      "prefix": "tec",
+      "value": 178
+    },
+    {
+      "class": "claim-fee",
+      "description": "The sending account did not match the expected sending account.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_SENDING_ACCOUNT_MISMATCH",
+      "prefix": "tec",
+      "value": 179
+    },
+    {
+      "class": "claim-fee",
+      "description": "Insufficient amount to create an account.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_INSUFF_CREATE_AMOUNT",
+      "prefix": "tec",
+      "value": 180
+    },
+    {
+      "class": "claim-fee",
+      "description": "The account create count has already passed.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_ACCOUNT_CREATE_PAST",
+      "prefix": "tec",
+      "value": 181
+    },
+    {
+      "class": "claim-fee",
+      "description": "There are too many pending account create transactions to submit a new one.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_ACCOUNT_CREATE_TOO_MANY",
+      "prefix": "tec",
+      "value": 182
+    },
+    {
+      "class": "claim-fee",
+      "description": "Failed to transfer funds in a xchain transaction.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_PAYMENT_FAILED",
+      "prefix": "tec",
+      "value": 183
+    },
+    {
+      "class": "claim-fee",
+      "description": "Account cannot commit funds to itself.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_SELF_COMMIT",
+      "prefix": "tec",
+      "value": 184
+    },
+    {
+      "class": "claim-fee",
+      "description": "Bad public key account pair in an xchain transaction.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_BAD_PUBLIC_KEY_ACCOUNT_PAIR",
+      "prefix": "tec",
+      "value": 185
+    },
+    {
+      "class": "claim-fee",
+      "description": "This bridge does not support account creation.",
+      "enum": "TECcodes",
+      "name": "tecXCHAIN_CREATE_ACCOUNT_DISABLED",
+      "prefix": "tec",
+      "value": 186
+    },
+    {
+      "class": "claim-fee",
+      "description": "The DID object did not have a URI or DIDDocument field.",
+      "enum": "TECcodes",
+      "name": "tecEMPTY_DID",
+      "prefix": "tec",
+      "value": 187
+    },
+    {
+      "class": "claim-fee",
+      "description": "The Oracle object has invalid LastUpdateTime field.",
+      "enum": "TECcodes",
+      "name": "tecINVALID_UPDATE_TIME",
+      "prefix": "tec",
+      "value": 188
+    },
+    {
+      "class": "claim-fee",
+      "description": "Token pair is not found in Oracle object.",
+      "enum": "TECcodes",
+      "name": "tecTOKEN_PAIR_NOT_FOUND",
+      "prefix": "tec",
+      "value": 189
+    },
+    {
+      "class": "claim-fee",
+      "description": "Array is empty.",
+      "enum": "TECcodes",
+      "name": "tecARRAY_EMPTY",
+      "prefix": "tec",
+      "value": 190
+    },
+    {
+      "class": "claim-fee",
+      "description": "Array is too large.",
+      "enum": "TECcodes",
+      "name": "tecARRAY_TOO_LARGE",
+      "prefix": "tec",
+      "value": 191
+    },
+    {
+      "class": "claim-fee",
+      "description": "Fund is locked.",
+      "enum": "TECcodes",
+      "name": "tecLOCKED",
+      "prefix": "tec",
+      "value": 192
+    },
+    {
+      "class": "claim-fee",
+      "description": "Bad credentials.",
+      "enum": "TECcodes",
+      "name": "tecBAD_CREDENTIALS",
+      "prefix": "tec",
+      "value": 193
+    },
+    {
+      "class": "claim-fee",
+      "description": "Wrong asset given.",
+      "enum": "TECcodes",
+      "name": "tecWRONG_ASSET",
+      "prefix": "tec",
+      "value": 194
+    },
+    {
+      "class": "claim-fee",
+      "description": "Limit exceeded.",
+      "enum": "TECcodes",
+      "name": "tecLIMIT_EXCEEDED",
+      "prefix": "tec",
+      "value": 195
+    },
+    {
+      "class": "claim-fee",
+      "description": "This operation is not allowed against a pseudo-account.",
+      "enum": "TECcodes",
+      "name": "tecPSEUDO_ACCOUNT",
+      "prefix": "tec",
+      "value": 196
+    },
+    {
+      "class": "claim-fee",
+      "description": "The amounts used by the transaction cannot interact.",
+      "enum": "TECcodes",
+      "name": "tecPRECISION_LOSS",
+      "prefix": "tec",
+      "value": 197
+    },
+    {
+      "class": "claim-fee",
+      "description": "Delegated account lacks permission to perform this transaction.",
+      "enum": "TECcodes",
+      "name": "tecNO_DELEGATE_PERMISSION",
+      "prefix": "tec",
+      "value": 198
+    }
+  ],
+  "codes_without_description": [
+    "tecHOOK_REJECTED"
+  ],
+  "counts": {
+    "tec": 84,
+    "tef": 22,
+    "tel": 17,
+    "tem": 50,
+    "ter": 14,
+    "tes": 1
+  },
+  "description_count": 187,
+  "helpers": {
+    "isTecClaim": {
+      "hi_exclusive": null,
+      "lo": "tecCLAIM"
+    },
+    "isTefFailure": {
+      "hi_exclusive": "terRETRY",
+      "lo": "tefFAILURE"
+    },
+    "isTelLocal": {
+      "hi_exclusive": "temMALFORMED",
+      "lo": "telLOCAL_ERROR"
+    },
+    "isTemMalformed": {
+      "hi_exclusive": "tefFAILURE",
+      "lo": "temMALFORMED"
+    },
+    "isTerRetry": {
+      "hi_exclusive": "tesSUCCESS",
+      "lo": "terRETRY"
+    },
+    "isTesSuccess": {
+      "exact_zero": true,
+      "hi_exclusive": null,
+      "lo": "tesSUCCESS"
+    }
+  },
+  "invariant_checks": [
+    "TransactionFeeCheck",
+    "AccountRootsNotDeleted",
+    "AccountRootsDeletedClean",
+    "LedgerEntryTypesMatch",
+    "XRPBalanceChecks",
+    "XRPNotCreated",
+    "NoXRPTrustLines",
+    "NoDeepFreezeTrustLinesWithoutFreeze",
+    "TransfersNotFrozen",
+    "NoBadOffers",
+    "NoZeroEscrow",
+    "ValidNewAccountRoot",
+    "ValidNFTokenPage",
+    "NFTokenCountTracking",
+    "ValidClawback",
+    "ValidMPTIssuance",
+    "ValidPermissionedDomain",
+    "ValidPermissionedDEX",
+    "ValidAMM",
+    "NoModifiedUnmodifiableFields",
+    "ValidPseudoAccounts",
+    "ValidLoanBroker",
+    "ValidLoan",
+    "ValidVault"
+  ],
+  "oversize_metadata_cap": 5200,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "stages": {
+    "Transactor::apply": [
+      "consumeSeqProxy(sle)",
+      "payFee()",
+      "return doApply()"
+    ],
+    "applyTransaction": [
+      "tapRETRY",
+      "result.applied",
+      "isTefFailure(result.ter)",
+      "ApplyTransactionResult::Retry"
+    ],
+    "invokePreflight": [
+      "temDISABLED",
+      "checkExtraFeatures",
+      "preflight1(ctx",
+      "T::preflight(ctx)",
+      "preflight2(ctx)",
+      "preflightSigValidated(ctx)"
+    ],
+    "invoke_preclaim": [
+      "checkSeqProxy",
+      "checkPriorTxAndLastLedger",
+      "checkSign(ctx)",
+      "checkFee(",
+      "checkPermission",
+      "T::preclaim(ctx)"
+    ],
+    "operator()": [
+      "preclaimResult",
+      "result = apply()",
+      "tecOVERSIZE",
+      "tapFAIL_HARD",
+      "isTecClaimHardFail",
+      "checkInvariants(result, fee)",
+      "ctx_.apply(result)",
+      "tapDRY_RUN"
+    ]
+  },
+  "total_codes": 188
+}
